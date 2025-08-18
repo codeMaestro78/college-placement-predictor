@@ -19,11 +19,11 @@ class StudentDataForm(forms.ModelForm):
         fields=['cgpa','projects','certifications','internships','tech_skills_score','soft_skills_score','hackathons']
 
         widgets = {
-            'cgpa': forms.NumberInput(attrs={'class': 'form-control', 'min': '0', 'max': '10', 'step': '0.01'}),
-            'projects': forms.NumberInput(attrs={'class': 'form-control', 'min': '0'}),
-            'certifications': forms.NumberInput(attrs={'class': 'form-control', 'min': '0'}),
-            'internships': forms.NumberInput(attrs={'class': 'form-control', 'min': '0'}),
-            'tech_skills_score': forms.NumberInput(attrs={'class': 'form-control', 'min': '0', 'max': '100'}),
-            'soft_skills_score': forms.NumberInput(attrs={'class': 'form-control', 'min': '0', 'max': '100'}),
-            'hackathons': forms.NumberInput(attrs={'class': 'form-control', 'min': '0'}),
+            'cgpa': forms.NumberInput(attrs={'class': 'form-control', 'min': '0', 'max': '10', 'step': '0.01', 'required': True}),
+            'projects': forms.NumberInput(attrs={'class': 'form-control', 'min': '0', 'required': True}),
+            'certifications': forms.NumberInput(attrs={'class': 'form-control', 'min': '0', 'required': True}),
+            'internships': forms.NumberInput(attrs={'class': 'form-control', 'min': '0', 'required': True}),
+            'tech_skills_score': forms.NumberInput(attrs={'class': 'form-control', 'min': '0', 'max': '100', 'required': True, 'value': ''}),
+            'soft_skills_score': forms.NumberInput(attrs={'class': 'form-control', 'min': '0', 'max': '100', 'required': True, 'value': ''}),
+            'hackathons': forms.NumberInput(attrs={'class': 'form-control', 'min': '0', 'required': True}),
         }

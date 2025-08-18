@@ -1,0 +1,341 @@
+<!-- college_placement_predictor/placement_app/templates/placement_app/admin_dashboard.html -->
+{% extends 'placement_app/base.html' %}
+{% load static %}
+
+{% block title %}Admin Dashboard - AI College Placement Predictor{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <!-- Dashboard Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <h2 class="fw-bold">
+                <i class="fas fa-chart-bar me-2"></i>
+                Admin Dashboard
+            </h2>
+            <p class="text-muted">Monitor student registrations and prediction analytics</p>
+        </div>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="row mb-4">
+        <div class="col-md-3 mb-3">
+            <div class="stat-card bg-primary">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h3 class="stat-number">{{ total_students }}</h3>
+                        <p class="mb-0">Total Students</p>
+                    </div>
+                    <i class="fas fa-users fa-2x opacity-75"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="stat-card bg-success">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h3 class="stat-number">{{ total_predictions }}</h3>
+                        <p class="mb-0">Predictions Made</p>
+                    </div>
+                    <i class="fas fa-brain fa-2x opacity-75"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="stat-card bg-warning">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h3 class="stat-number">{{ high_chance_predictions }}</h3>
+                        <p class="mb-0">High Chances</p>
+                    </div>
+                    <i class="fas fa-trophy fa-2x opacity-75"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="stat-card bg-info">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h3 class="stat-number">95%</h3>
+                        <p class="mb-0">Model Accuracy</p>
+                    </div>
+                    <i class="fas fa-chart-line fa-2x opacity-75"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Students Table -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card border-0 shadow">
+                <div class="card-header bg-white border-0 d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">
+                        <i class="fas fa-users me-2"></i>
+                        Recent Student Registrations
+                    </h5>
+                    <div class="input-group" style="width: 300px;">
+                        <input type="text" class="form-control" placeholder="Search students..." id="studentSearch">
+                        <button class="btn btn-outline-secondary" type="button">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Enrollment No.</th>
+                                    <th>Email</th>
+                                    <th>Contact</th>
+                                    <th>Registration Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for student in students|slice:":10" %}
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="avatar-circle me-2">
+                                                {{ student.full_name|first }}
+                                            </div>
+                                            {{ student.full_name }}
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-primary">{{ student.enrollment_number }}</span>
+                                    </td>
+                                    <td>{{ student.email }}</td>
+                                    <td>{{ student.contact_number }}</td>
+                                    <td>{{ student.created_at|date:"M d, Y" }}</td>
+                                    <td>
+                                        <a href="{% url 'placement_app:student_detail' student.id %}" class="btn btn-sm btn-outline-primary me-1" title="View Details">
+                                            <i class="fas fa-eye"></i>
+                                        </a>
+                                        <a href="{% url 'placement_app:download_student_report' student.id %}" class="btn btn-sm btn-outline-success" title="Download Report">
+                                            <i class="fas fa-download"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="6" class="text-center py-4">
+                                        <i class="fas fa-inbox fa-2x text-muted mb-2"></i>
+                                        <p class="text-muted mb-0">No students registered yet</p>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Predictions Table -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card border-0 shadow">
+                <div class="card-header bg-white border-0">
+                    <h5 class="mb-0">
+                        <i class="fas fa-brain me-2"></i>
+                        Recent Predictions
+                    </h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Student</th>
+                                    <th>Probability</th>
+                                    <th>Status</th>
+                                    <th>Confidence</th>
+                                    <th>Prediction Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for prediction in predictions|slice:":10" %}
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="avatar-circle me-2">
+                                                {{ prediction.student.full_name|first }}
+                                            </div>
+                                            <div>
+                                                <div class="fw-bold">{{ prediction.student.full_name }}</div>
+                                                <small class="text-muted">{{ prediction.student.enrollment_number }}</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="progress me-2" style="width: 60px; height: 8px;">
+                                                <div class="progress-bar
+                                                    {% if prediction.placement_probability >= 70 %}bg-success
+                                                    {% elif prediction.placement_probability >= 40 %}bg-warning
+                                                    {% else %}bg-danger{% endif %}"
+                                                    style="width: {{ prediction.placement_probability }}%">
+                                                </div>
+                                            </div>
+                                            <strong>{{ prediction.placement_probability }}%</strong>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="badge
+                                            {% if prediction.placement_status == 'High Chances' %}bg-success
+                                            {% elif prediction.placement_status == 'Moderate Chances' %}bg-warning text-dark
+                                            {% else %}bg-danger{% endif %}">
+                                            {{ prediction.placement_status }}
+                                        </span>
+                                    </td>
+                                    <td>{{ prediction.confidence_score }}%</td>
+                                    <td>{{ prediction.created_at|date:"M d, Y H:i" }}</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline-primary me-1">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-success">
+                                            <i class="fas fa-file-pdf"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="6" class="text-center py-4">
+                                        <i class="fas fa-chart-bar fa-2x text-muted mb-2"></i>
+                                        <p class="text-muted mb-0">No predictions made yet</p>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.stat-card {
+    border-radius: 15px;
+    padding: 1.5rem;
+    color: white;
+    margin-bottom: 1rem;
+}
+
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-bottom: 0;
+}
+
+.avatar-circle {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.table th {
+    border-top: none;
+    font-weight: 600;
+    color: #495057;
+    background-color: #f8f9fa !important;
+}
+
+.card {
+    border-radius: 15px;
+}
+
+.progress {
+    border-radius: 10px;
+}
+
+@media (max-width: 768px) {
+    .stat-number {
+        font-size: 2rem;
+    }
+
+    .stat-card {
+        padding: 1rem;
+    }
+
+    .container-fluid {
+        padding: 0 15px;
+    }
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Student search functionality
+    const searchInput = document.getElementById('studentSearch');
+    if (searchInput) {
+        searchInput.addEventListener('input', function() {
+            const filter = this.value.toLowerCase();
+            // Target only the students table rows, not predictions table
+            const studentsTable = document.querySelector('.card:has(#studentSearch)').nextElementSibling;
+            const rows = studentsTable.querySelectorAll('tbody tr:not(.no-results)');
+
+            let visibleRows = 0;
+            rows.forEach(row => {
+                // Skip the "empty" row that shows when no students are found
+                if (row.querySelector('td[colspan]')) return;
+
+                const text = row.textContent.toLowerCase();
+                const isVisible = text.includes(filter);
+                row.style.display = isVisible ? '' : 'none';
+                if (isVisible) visibleRows++;
+            });
+
+            // Show/hide "no results" message
+            const emptyRow = studentsTable.querySelector('tbody tr td[colspan]');
+            if (emptyRow && visibleRows === 0 && filter.length > 0) {
+                emptyRow.parentElement.style.display = '';
+                emptyRow.innerHTML = `
+                    <i class="fas fa-search fa-2x text-muted mb-2"></i>
+                    <p class="text-muted mb-0">No students found matching "${filter}"</p>
+                `;
+            } else if (emptyRow && visibleRows > 0) {
+                emptyRow.parentElement.style.display = 'none';
+            }
+        });
+
+        // Add search button click functionality
+        const searchButton = searchInput.nextElementSibling;
+        if (searchButton) {
+            searchButton.addEventListener('click', function() {
+                searchInput.focus();
+            });
+        }
+    }
+
+    // Add clear search functionality with Escape key
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && searchInput) {
+            searchInput.value = '';
+            searchInput.dispatchEvent(new Event('input'));
+        }
+    });
+});
+</script>
+{% endblock %}

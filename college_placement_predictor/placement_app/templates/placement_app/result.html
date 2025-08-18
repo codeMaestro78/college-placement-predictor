@@ -1,5 +1,5 @@
 <!-- college_placement_predictor/placement/templates/placement/result.html -->
-{% extends 'placement/base.html' %}
+{% extends 'placement_app/base.html' %}
 
 {% block content %}
 <div class="container">
@@ -111,10 +111,10 @@
     {% endif %}
 
     <div class="text-center mt-4">
-        <a href="{% url 'home' %}" class="btn btn-primary">
+        <a href="{% url 'placement_app:home' %}" class="btn btn-primary">
             <i class="fas fa-home"></i> Back to Home
         </a>
-        <a href="{% url 'register_student' %}" class="btn btn-success">
+        <a href="{% url 'placement_app:register_student' %}" class="btn btn-success">
             <i class="fas fa-plus"></i> New Prediction
         </a>
     </div>

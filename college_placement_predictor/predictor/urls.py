@@ -20,6 +20,7 @@ from django.conf import settings
 from django.conf.urls.static import static
 from tensorflow.python.types.doc_typealias import document
 
+app_name = 'placement_app'
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('',include('placement_app.urls')),

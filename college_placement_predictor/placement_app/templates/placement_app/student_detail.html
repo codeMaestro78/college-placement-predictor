@@ -1,0 +1,195 @@
+<!-- college_placement_predictor/placement_app/templates/placement_app/student_detail.html -->
+{% extends 'placement_app/base.html' %}
+{% load static %}
+
+{% block title %}Student Details - {{ student.full_name }}{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <!-- Back Button -->
+    <div class="row mb-3">
+        <div class="col-12">
+            <a href="{% url 'placement_app:admin_dashboard' %}" class="btn btn-outline-secondary">
+                <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+            </a>
+        </div>
+    </div>
+
+    <!-- Student info head -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card border-0 bg-gradient-primary text-white">
+                <div class="card-body py-4">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h2 class="mb-2">
+                                <i class="fas fa-user-graduate me-2"></i>
+                                {{ student.full_name }}
+                            </h2>
+                            <p class="mb-1"><strong>Enrollment:</strong> {{ student.enrollment_number }}</p>
+                            <p class="mb-1"><strong>Email:</strong> {{ student.email }}</p>
+                            <p class="mb-1"><strong>Contact:</strong> {{ student.contact_number }}</p>
+                            <p class="mb-0"><strong>Registered:</strong> {{ student.created_at|date:"M d, Y" }}</p>
+                        </div>
+                        <div class="col-md-4 text-end">
+                            <a href="{% url 'placement_app:download_student_report' student.id %}" class="btn btn-light btn-lg">
+                                <i class="fas fa-download me-2"></i>Download Report
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Academic data -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card border-0 shadow">
+                <div class="card-header bg-white border-0">
+                    <h5 class="mb-0">
+                        <i class="fas fa-graduation-cap me-2"></i>
+                        Academic Information
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-3 mb-3">
+                            <div class="stat-card bg-primary text-white">
+                                <div class="text-center p-3">
+                                    <h4 class="mb-1">{{ student_data.cgpa }}</h4>
+                                    <small>CGPA</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="stat-card bg-success text-white">
+                                <div class="text-center p-3">
+                                    <h4 class="mb-1">{{ student_data.projects }}</h4>
+                                    <small>Projects</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="stat-card bg-info text-white">
+                                <div class="text-center p-3">
+                                    <h4 class="mb-1">{{ student_data.certifications }}</h4>
+                                    <small>Certifications</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="stat-card bg-warning text-white">
+                                <div class="text-center p-3">
+                                    <h4 class="mb-1">{{ student_data.internships }}</h4>
+                                    <small>Internships</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <div class="stat-card bg-danger text-white">
+                                <div class="text-center p-3">
+                                    <h4 class="mb-1">{{ student_data.tech_skills_score }}%</h4>
+                                    <small>Tech Skills</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="stat-card bg-secondary text-white">
+                                <div class="text-center p-3">
+                                    <h4 class="mb-1">{{ student_data.soft_skills_score }}%</h4>
+                                    <small>Soft Skills</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="stat-card bg-dark text-white">
+                                <div class="text-center p-3">
+                                    <h4 class="mb-1">{{ student_data.hackathons }}</h4>
+                                    <small>Hackathons</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Predictions history -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card border-0 shadow">
+                <div class="card-header bg-white border-0">
+                    <h5 class="mb-0">
+                        <i class="fas fa-brain me-2"></i>
+                        Prediction History
+                    </h5>
+                </div>
+                <div class="card-body">
+                    {% if predictions %}
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Placement Probability</th>
+                                        <th>Status</th>
+                                        <th>Confidence</th>
+                                        <th>Random Forest</th>
+                                        <th>XGBoost</th>
+                                        <th>LightGBM</th>
+                                        <th>DNN</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for prediction in predictions %}
+                                    <tr>
+                                        <td>{{ prediction.created_at|date:"M d, Y H:i" }}</td>
+                                        <td>
+                                            <span class="fw-bold">{{ prediction.placement_probability }}%</span>
+                                        </td>
+                                        <td>
+                                            <span class="badge
+                                                {% if prediction.placement_status == 'High Chances' %}bg-success
+                                                {% elif prediction.placement_status == 'Moderate Chances' %}bg-warning text-dark
+                                                {% else %}bg-danger{% endif %}">
+                                                {{ prediction.placement_status }}
+                                            </span>
+                                        </td>
+                                        <td>{{ prediction.confidence_score }}%</td>
+                                        <td>{{ prediction.rf_prediction }}%</td>
+                                        <td>{{ prediction.xgb_prediction }}%</td>
+                                        <td>{{ prediction.lgb_prediction }}%</td>
+                                        <td>{{ prediction.dnn_prediction|default:"N/A" }}%</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <div class="text-center py-4">
+                            <i class="fas fa-chart-line fa-3x text-muted mb-3"></i>
+                            <h5 class="text-muted">No Predictions Yet</h5>
+                            <p class="text-muted">This student hasn't completed the prediction process yet.</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.stat-card {
+    border-radius: 10px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.bg-gradient-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+</style>
+{% endblock %}
