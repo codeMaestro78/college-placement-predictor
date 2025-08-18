@@ -1,0 +1,154 @@
+<!-- college_placement_predictor/placement/templates/placement/result.html -->
+{% extends 'placement/base.html' %}
+
+{% block content %}
+<div class="container">
+    <div class="row">
+        <div class="col-md-8 mx-auto">
+            <div class="card shadow-lg">
+                <div class="card-header bg-primary text-white text-center">
+                    <h3><i class="fas fa-chart-line"></i> Placement Prediction Results</h3>
+                </div>
+                <div class="card-body">
+                    <div class="text-center mb-4">
+                        <h4>{{ student.full_name }}</h4>
+                        <p class="text-muted">Enrollment: {{ student.enrollment_number }}</p>
+                    </div>
+
+                    <!-- Probability Display -->
+                    <div class="text-center mb-4">
+                        <div class="position-relative d-inline-block">
+                            <canvas id="probabilityChart" width="200" height="200"></canvas>
+                            <div class="position-absolute top-50 start-50 translate-middle">
+                                <h2 class="mb-0">{{ prediction.placement_probability }}%</h2>
+                                <small class="text-muted">Placement Probability</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Status Badge -->
+                    <div class="text-center mb-4">
+                        {% if prediction.placement_status == 'High Chances' %}
+                            <span class="badge bg-success fs-5 px-4 py-2">
+                                <i class="fas fa-check-circle"></i> {{ prediction.placement_status }}
+                            </span>
+                        {% elif prediction.placement_status == 'Moderate Chances' %}
+                            <span class="badge bg-warning fs-5 px-4 py-2">
+                                <i class="fas fa-exclamation-circle"></i> {{ prediction.placement_status }}
+                            </span>
+                        {% else %}
+                            <span class="badge bg-danger fs-5 px-4 py-2">
+                                <i class="fas fa-times-circle"></i> {{ prediction.placement_status }}
+                            </span>
+                        {% endif %}
+                    </div>
+
+                    <!-- Model Predictions -->
+                    <div class="row mb-4">
+                        <div class="col-6 col-md-3 text-center">
+                            <div class="border rounded p-3">
+                                <strong>Random Forest</strong>
+                                <div class="fs-5 text-primary">{{ prediction.rf_prediction }}%</div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3 text-center">
+                            <div class="border rounded p-3">
+                                <strong>XGBoost</strong>
+                                <div class="fs-5 text-success">{{ prediction.xgb_prediction }}%</div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3 text-center">
+                            <div class="border rounded p-3">
+                                <strong>LightGBM</strong>
+                                <div class="fs-5 text-warning">{{ prediction.lgb_prediction }}%</div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3 text-center">
+                            <div class="border rounded p-3">
+                                <strong>Deep NN</strong>
+                                <div class="fs-5 text-info">{{ prediction.dnn_prediction }}%</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Confidence Score -->
+                    <div class="text-center mb-4">
+                        <p><strong>Model Confidence:</strong>
+                            <span class="badge bg-info">{{ prediction.confidence_score }}%</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recommendations -->
+    {% if recommendations %}
+    <div class="row mt-4">
+        <div class="col-md-10 mx-auto">
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    <h4><i class="fas fa-lightbulb"></i> Personalized Recommendations</h4>
+                </div>
+                <div class="card-body">
+                    {% for rec in recommendations %}
+                    <div class="alert alert-{% if rec.priority == 'High' %}danger{% elif rec.priority == 'Medium' %}warning{% else %}info{% endif %} mb-3">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <h6 class="alert-heading">{{ rec.category }}</h6>
+                                <p class="mb-0">{{ rec.suggestion }}</p>
+                            </div>
+                            <span class="badge bg-{% if rec.priority == 'High' %}danger{% elif rec.priority == 'Medium' %}warning{% else %}info{% endif %}">
+                                {{ rec.priority }}
+                            </span>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="text-center mt-4">
+        <a href="{% url 'home' %}" class="btn btn-primary">
+            <i class="fas fa-home"></i> Back to Home
+        </a>
+        <a href="{% url 'register_student' %}" class="btn btn-success">
+            <i class="fas fa-plus"></i> New Prediction
+        </a>
+    </div>
+</div>
+
+<script>
+// Probability Chart
+const ctx = document.getElementById('probabilityChart').getContext('2d');
+const probability = {{ prediction.placement_probability }};
+const chart = new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+        datasets: [{
+            data: [probability, 100 - probability],
+            backgroundColor: [
+                probability >= 70 ? '#28a745' : probability >= 40 ? '#ffc107' : '#dc3545',
+                '#e9ecef'
+            ],
+            borderWidth: 0
+        }]
+    },
+    options: {
+        responsive: false,
+        maintainAspectRatio: true,
+        cutout: '70%',
+        plugins: {
+            legend: {
+                display: false
+            },
+            tooltip: {
+                enabled: false
+            }
+        }
+    }
+});
+</script>
+{% endblock %}

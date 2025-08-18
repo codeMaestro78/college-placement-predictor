@@ -1,0 +1,46 @@
+<!-- college_placement_predictor/placement/templates/placement/home.html -->
+{% extends 'placement/base.html' %}
+
+{% block content %}
+<div class="hero-section text-center py-5">
+    <div class="container">
+        <h1 class="display-4 mb-4">AI-Powered College Placement Predictor</h1>
+        <p class="lead mb-4">Get accurate placement predictions using advanced machine learning models and receive personalized recommendations to boost your employability.</p>
+        <a href="{% url 'register_student' %}" class="btn btn-primary btn-lg">
+            <i class="fas fa-rocket"></i> Start Prediction
+        </a>
+    </div>
+</div>
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <i class="fas fa-brain fa-3x text-primary mb-3"></i>
+                    <h5 class="card-title">Advanced AI Models</h5>
+                    <p class="card-text">Uses ensemble of Random Forest, XGBoost, LightGBM, and Deep Neural Networks for maximum accuracy.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <i class="fas fa-chart-line fa-3x text-success mb-3"></i>
+                    <h5 class="card-title">Detailed Analytics</h5>
+                    <p class="card-text">Get comprehensive insights with confidence scores, probability analysis, and visual representations.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <i class="fas fa-lightbulb fa-3x text-warning mb-3"></i>
+                    <h5 class="card-title">Smart Recommendations</h5>
+                    <p class="card-text">Receive personalized suggestions to improve your skills and increase placement chances.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
