@@ -199,6 +199,48 @@ The models use the following input features:
 - Soft Skills Score (0-100)
 - Number of Hackathons
 
+## 🤝 Contributing
+
+We welcome contributions from the community! Here's how you can help improve this project:
+
+### Ways to Contribute
+
+- 🐛 **Report Bugs**: Open an issue to report any bugs or unexpected behavior
+- 💡 **Suggest Features**: Propose new features or improvements
+- 📝 **Improve Documentation**: Help enhance the documentation
+- 🛠 **Fix Issues**: Pick up any open issues and submit pull requests
+- 🔍 **Code Review**: Review open pull requests
+- 🌟 **Share the Project**: Star the repository to show your support
+
+### Getting Started
+
+1. Fork the repository
+2. Create a new branch for your changes
+3. Make your changes and test thoroughly
+4. Submit a pull request with a clear description of your changes
+
+### Code Style
+
+- Follow PEP 8 for Python code
+- Write clear, concise commit messages
+- Add comments where necessary to explain complex logic
+- Include docstrings for all functions and classes
+
+### Reporting Issues
+
+When reporting issues, please include:
+- Steps to reproduce the issue
+- Expected vs actual behavior
+- Any relevant error messages
+- Your environment details (OS, Python version, etc.)
+
+### Pull Request Process
+
+1. Ensure your code passes all tests
+2. Update the documentation if necessary
+3. Keep your pull requests focused and small if possible
+4. Reference any related issues in your pull request description
+
 ### Prediction Output
 
 - **Placement Probability**: Weighted ensemble prediction (0-100%)
