@@ -16,7 +16,7 @@ A sophisticated Django-based web application that predicts college placement pro
 
 - **Backend**: Django 5.0.0
 - **Frontend**: HTML5, CSS3, Bootstrap 5.1.3, JavaScript
-- **Database**: SQLite (development) / PostgreSQL (production ready)
+- **Database**: SQLite (development) / PostgreSQL 
 - **Machine Learning**: TensorFlow, scikit-learn, XGBoost, LightGBM
 - **Data Processing**: NumPy, Pandas
 - **Visualization**: Chart.js, Font Awesome icons
