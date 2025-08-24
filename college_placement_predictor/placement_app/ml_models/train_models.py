@@ -66,8 +66,8 @@ class PlacementPredictor:
         # Better weighted combination with more realistic weights
         placement_prob = (
             0.30 * cgpa_norm +           # CGPA is most important
-            0.20 * projects_norm +       # Projects are very important
-            0.15 * intern_norm +         # Internships matter a lot
+            0.15 * projects_norm +       # Projects are very important
+            0.30 * intern_norm +         # Internships matter a lot
             0.15 * tech_norm +           # Technical skills
             0.10 * cert_norm +           # Certifications
             0.05 * soft_norm +           # Soft skills
@@ -206,7 +206,6 @@ class PlacementPredictor:
             loss='binary_crossentropy',
             metrics=['accuracy']
         )
-
         # Callbacks for better training
         early_stopping = EarlyStopping(monitor='val_loss', patience=10, restore_best_weights=True)
         reduce_lr = ReduceLROnPlateau(monitor='val_loss', factor=0.5, patience=5, min_lr=0.0001)
